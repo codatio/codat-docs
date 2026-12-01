@@ -30,7 +30,7 @@ For manual Link sharing, use the Create Company flow for all new connections. Yo
 
 Alongside this change, we are adding configurability to support clients moving from Invite Company:
 
-- **Configurable link expiry**: set how long unique links stay valid for your organisation. The default is 7 days and the maximum is 14 days. If a link expires, the business can request a new one from you.
+- **Configurable link expiry (coming soon)**: set how long unique links stay valid for your organisation. The default is 7 days and the maximum is 14 days. If a link expires, the business can request a new one from you.
 
 ## Action required
 
