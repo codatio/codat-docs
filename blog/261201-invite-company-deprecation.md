@@ -25,7 +25,7 @@ Custom generic links configured for individual clients are included in this depr
 
 For manual Link sharing, use the Create Company flow for all new connections. You can create a company in Portal or programmatically with the [Create company](/platform-api#/operations/create-company) endpoint. Each company receives its own link. Compared with a generic invite link, a unique link:
 
-- Only works for the business it was created for.
+- Is only meant for the business it was created for.
 - Expires after a set period, so a leaked or forwarded link cannot be used indefinitely.
 
 Alongside this change, we are adding configurability to support clients moving from Invite Company:
