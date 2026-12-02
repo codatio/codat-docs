@@ -1862,7 +1862,9 @@
             "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/ownerUserIds"
           },
           "referenceParentCompany": {
-            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/referenceParentCompany"
+            "$ref": "#/components/schemas/Company/definitions/companyReference",
+            "nullable": true,
+            "description": "The parent entity or controlling organization of this company. Null if the company has no parent."
           },
           "referenceSubsidiaryCompanies": {
             "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/referenceSubsidiaryCompanies"
