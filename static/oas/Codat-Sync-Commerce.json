@@ -244,6 +244,15 @@
           },
           {
             "$ref": "#/components/parameters/orderBy"
+          },
+          {
+            "name": "includeLinkUrls",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "Set to `true` to return each company's `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) and each data connection's `linkUrl`. From 2 April 2027, these fields are left out unless this is `true`."
           }
         ],
         "responses": {
@@ -1633,7 +1642,7 @@
               "results": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/Company"
+                  "$ref": "#/components/schemas/CompanyListItem"
                 }
               }
             }
@@ -1815,6 +1824,112 @@
               "lending"
             ]
           }
+        ]
+      },
+      "CompanyListItem": {
+        "title": "Company list item",
+        "description": "A company returned by [List companies](https://docs.codat.io/sync-for-sync-for-commerce-api#/operations/list-companies). Its `redirect` Link URL may be omitted.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/parameters/companyId/schema"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/name"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/description"
+          },
+          "redirect": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/redirect"
+          },
+          "lastSync": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/lastSync"
+          },
+          "created": {
+            "$ref": "#/components/schemas/Connection/properties/created"
+          },
+          "createdByUserName": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/createdByUserName"
+          },
+          "products": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/products"
+          },
+          "tags": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/tags"
+          },
+          "ownerUserIds": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/ownerUserIds"
+          },
+          "referenceParentCompany": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/referenceParentCompany"
+          },
+          "referenceSubsidiaryCompanies": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/referenceSubsidiaryCompanies"
+          },
+          "dataConnections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyListItemConnection"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "CompanyListItemConnection": {
+        "title": "Company list item connection",
+        "description": "A data connection returned by [List companies](https://docs.codat.io/sync-for-sync-for-commerce-api#/operations/list-companies). Its `linkUrl` may be omitted.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/parameters/connectionId/schema"
+          },
+          "integrationId": {
+            "$ref": "#/components/schemas/Connection/properties/integrationId"
+          },
+          "integrationKey": {
+            "$ref": "#/components/schemas/Connection/properties/integrationKey"
+          },
+          "sourceId": {
+            "$ref": "#/components/schemas/Branding/properties/sourceId"
+          },
+          "sourceType": {
+            "$ref": "#/components/schemas/Integration/definitions/sourceType"
+          },
+          "platformName": {
+            "$ref": "#/components/schemas/Connection/properties/platformName"
+          },
+          "linkUrl": {
+            "$ref": "#/components/schemas/Connection/properties/linkUrl"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Connection/definitions/dataConnectionStatus"
+          },
+          "lastSync": {
+            "$ref": "#/components/schemas/Connection/properties/lastSync"
+          },
+          "created": {
+            "$ref": "#/components/schemas/Connection/properties/created"
+          },
+          "dataConnectionErrors": {
+            "$ref": "#/components/schemas/Connection/properties/dataConnectionErrors"
+          },
+          "connectionInfo": {
+            "$ref": "#/components/schemas/Connection/properties/connectionInfo"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "integrationId",
+          "sourceId",
+          "platformName",
+          "status",
+          "created",
+          "sourceType"
         ]
       },
       "CompanySyncStatus": {
