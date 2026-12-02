@@ -34,7 +34,7 @@ Alongside this change, we are adding configurability to support clients moving f
 
 ## Action required
 
-If you already use Create Company, create companies through the API, or use the embedded Link SDK, **no action is required**.
+If you don't use the Invite Company flow or a custom generic invite link, **no action is required**.
 
 If you currently use Invite Company or a custom generic invite link:
 
