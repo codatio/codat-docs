@@ -375,6 +375,11 @@ res, err := platformClient.Companies.List(ctx, operations.ListCompaniesRequest{
 
 </Tabs>
 
+:::caution Link URLs in List companies
+
+From 2 April 2027, [List companies](/platform-api#/operations/list-companies) returns the company's `redirect` and each data connection's `linkUrl` only when you set `includeLinkUrls=true`. If you read Link URLs from the list, add `includeLinkUrls=true` to your requests now so nothing changes for you on that date. [Get company](/platform-api#/operations/get-company) still returns them.
+:::
+
 ### View company owners
 
 A company can have one or more owners — [users](/configure/user-management/adding-users) in Codat responsible for that company. Every company response includes a read-only `ownerUserIds` property that lists the IDs of the company's owners. If a company has no owners, `ownerUserIds` is an empty array.
