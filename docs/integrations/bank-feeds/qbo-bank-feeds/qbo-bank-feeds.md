@@ -56,7 +56,7 @@ We recommend you customize the appearance of the QBO Bank Feeds Link UI to incre
 
 You can:
 
-- Upload your organization's logo on the [Manage organization](https://app-integration.codat.io/settings/organization) page of the Codat Portal.
+- Upload your organization's logo on the [Manage organization](https://app.codat.io/settings/organization) page of the Codat Portal.
 - [Add a custom callout](/integrations/bank-feeds/qbo-bank-feeds/qbo-bank-feeds-setup#add-a-custom-callout-to-the-link-site), in French or English, to provide your SMB users with additional guidance on connecting their accounts.
 
 ### Localization options
