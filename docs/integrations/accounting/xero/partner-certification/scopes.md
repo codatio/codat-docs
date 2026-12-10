@@ -40,4 +40,8 @@ For full details, see Xero's [Granular Scopes FAQs](https://developer.xero.com/f
 
 ### A note on the Xero Advanced tier
 
-The `accounting.journals.read` scope is only available to apps on Xero's **Advanced** tier. If your use case requires it, confirm your Xero subscription level before submitting for certification.
+The `accounting.journals.read` scope is only available to apps on Xero's **Advanced** tier. The Advanced tier requires app certification, a security assessment, and Xero's approval of your use case for the Journals endpoint. If your use case requires it, confirm your Xero subscription level before submitting for certification.
+
+Financial Services partners with a Financial Services contract in place with Xero can access the Journals endpoint without moving to the Advanced tier.
+
+This requirement doesn't apply to manual journals (`accounting.manualjournals`). For details of how this change affects Journals and Bank Transactions for Xero connections, see our [update on Xero granular scopes](/updates/261210-xero-granular-scopes-deprecation).
