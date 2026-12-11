@@ -378,6 +378,52 @@
                         }
                       }
                     }
+                  },
+                  "Without Link URLs": {
+                    "value": {
+                      "results": [
+                        {
+                          "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                          "name": "My Test Company",
+                          "description": "My Test Company make testing software",
+                          "platform": "",
+                          "lastSync": "2022-01-01T12:30:00.000Z",
+                          "dataConnections": [
+                            {
+                              "id": "51baa045-4836-4317-a42e-3542e991e581",
+                              "integrationId": "1c312d69-e638-46d4-ad31-72e6c3ba8390",
+                              "integrationKey": "vjms",
+                              "sourceId": "396c3158-5dd7-481b-a7c4-a795ca31792b",
+                              "platformName": "Pandle",
+                              "status": "Linked",
+                              "lastSync": "2022-01-01T12:30:00.000Z",
+                              "created": "2022-01-01T11:30:00Z",
+                              "sourceType": "Accounting"
+                            }
+                          ],
+                          "created": "2022-01-01T11:30:00Z",
+                          "createdByUserName": "Mike Smith",
+                          "products": [
+                            "spend-insights",
+                            "lending",
+                            "expenses-v1",
+                            "commerce"
+                          ],
+                          "referenceSubsidiaryCompanies": []
+                        }
+                      ],
+                      "pageNumber": 1,
+                      "pageSize": 100,
+                      "totalResults": 1,
+                      "_links": {
+                        "current": {
+                          "href": "/companies?page=1&pageSize=100"
+                        },
+                        "self": {
+                          "href": "/companies"
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -409,7 +455,7 @@
           }
         },
         "operationId": "list-companies",
-        "description": "﻿The *List companies* endpoint returns a list of [companies](https://docs.codat.io/lending-api#/schemas/Company) associated to your instances.\n\nA [company](https://docs.codat.io/lending-api#/schemas/Company) represents a business sharing access to their data.\nEach company can have multiple [connections](https://docs.codat.io/lending-api#/schemas/Connection) to different data sources, such as one connection to Xero for accounting data, two connections to Plaid for two bank accounts, and a connection to Zettle for POS data.\n\n## Filter by tags\n\nThe *List companies* endpoint supports the filtering of companies using [tags](https://docs.codat.io/using-the-api/managing-companies#add-metadata-to-a-company). It supports the following operators with [Codat’s query language](https://docs.codat.io/using-the-api/querying):\n\n- equals (`=`)\n- not equals (`!=`)\n- contains (`~`)\n\nFor example, you can use the querying to filter companies tagged with a specific foreign key, region, or owning team: \n- Foreign key: `uid = {yourCustomerId}`\n- Region: `region != uk`\n- Owning team and region: `region = uk && owningTeam = invoice-finance`",
+        "description": "﻿The *List companies* endpoint returns a list of [companies](https://docs.codat.io/lending-api#/schemas/Company) associated to your instances.\n\nA [company](https://docs.codat.io/lending-api#/schemas/Company) represents a business sharing access to their data.\nEach company can have multiple [connections](https://docs.codat.io/lending-api#/schemas/Connection) to different data sources, such as one connection to Xero for accounting data, two connections to Plaid for two bank accounts, and a connection to Zettle for POS data.\n\n## Filter by tags\n\nThe *List companies* endpoint supports the filtering of companies using [tags](https://docs.codat.io/using-the-api/managing-companies#add-metadata-to-a-company). It supports the following operators with [Codat’s query language](https://docs.codat.io/using-the-api/querying):\n\n- equals (`=`)\n- not equals (`!=`)\n- contains (`~`)\n\nFor example, you can use the querying to filter companies tagged with a specific foreign key, region, or owning team: \n- Foreign key: `uid = {yourCustomerId}`\n- Region: `region != uk`\n- Owning team and region: `region = uk && owningTeam = invoice-finance`\n\n## Link URLs\n\nEach company's `redirect` and each data connection's `linkUrl` are [Link URLs](https://docs.codat.io/auth-flow/authorize-hosted-link) your customers use to authorize access to their data.\n\n> **Change on 2 April 2027**\n>\n> From 2 April 2027, *List companies* only returns `redirect` and `linkUrl` when `includeLinkUrls` is `true`. If you use them, set `includeLinkUrls=true` now so nothing changes for you on that date. To get the Link URL for one company, use [Get company](https://docs.codat.io/lending-api#/operations/get-company).",
         "parameters": [
           {
             "$ref": "#/components/parameters/page"
@@ -431,6 +477,15 @@
             },
             "example": "region=uk && team=invoice-finance",
             "description": "Filter companies by tags using the \"equals\" (=), \"not equals\" (!=), and \"contains\" (~) operators with [Codat’s query language](https://docs.codat.io/using-the-api/querying)."
+          },
+          {
+            "name": "includeLinkUrls",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "Set to `true` to return each company's `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) and each data connection's `linkUrl`. From 2 April 2027, these fields are left out unless this is `true`."
           }
         ]
       },
@@ -457,6 +512,7 @@
                       "description": "",
                       "platform": "",
                       "redirect": "https://link.codat.io/company/ab12c58d-a678-4ebf-a159-ae99e1807bd0",
+                      "redirectExpiryUtc": "2022-11-10T11:45:18Z",
                       "dataConnections": [],
                       "created": "2022-11-10T10:45:18.1950523Z",
                       "createdByUserName": "Dan Tzabar",
@@ -758,6 +814,7 @@
                       "description": "",
                       "platform": "",
                       "redirect": "https://link.codat.io/company/ab12c58d-a678-4ebf-a159-ae99e1807bd0",
+                      "redirectExpiryUtc": "2022-11-10T11:45:18Z",
                       "dataConnections": [],
                       "created": "2022-11-10T10:45:18Z",
                       "createdByUserName": "Dan Tzabar",
@@ -1018,6 +1075,7 @@
                       "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                       "platformName": "Basiq",
                       "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                      "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                       "status": "Linked",
                       "lastSync": "2022-10-27T10:22:43.6464237Z",
                       "created": "2022-10-27T09:53:29Z",
@@ -1085,6 +1143,7 @@
                       "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                       "platformName": "Basiq",
                       "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                      "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                       "status": "Linked",
                       "lastSync": "2022-10-27T10:22:43.6464237Z",
                       "created": "2022-10-27T09:53:29Z",
@@ -80771,32 +80830,6 @@
                       }
                     }
                   },
-                  "Lightspeed K Trial": {
-                    "value": {
-                      "results": [
-                        {
-                          "id": "647208621834538",
-                          "name": "QA Shared - New Test Site",
-                          "address": {
-                            "type": "Unknown",
-                            "country": "AU"
-                          },
-                          "modifiedDate": "2023-03-02T09:48:48Z"
-                        }
-                      ],
-                      "pageNumber": 1,
-                      "pageSize": 2,
-                      "totalResults": 1,
-                      "_links": {
-                        "current": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-locations?page=1&pageSize=2"
-                        },
-                        "self": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-locations"
-                        }
-                      }
-                    }
-                  },
                   "Shopify": {
                     "value": {
                       "results": [
@@ -80944,17 +80977,6 @@
                         "postalCode": "WC1X 0BE"
                       },
                       "modifiedDate": "2023-01-09T11:01:03Z"
-                    }
-                  },
-                  "Lightspeed K Trial": {
-                    "value": {
-                      "id": "647208621834538",
-                      "name": "QA Shared - New Test Site",
-                      "address": {
-                        "type": "Unknown",
-                        "country": "AU"
-                      },
-                      "modifiedDate": "2023-03-02T09:48:48Z"
                     }
                   },
                   "Shopify": {
@@ -81396,158 +81418,6 @@
                         },
                         "next": {
                           "href": "/companies/1535235d-5efb-4d17-9d94-491c1f35ff92/connections/ed802898-f920-486b-b553-d7b4c1ac6c8d/data/commerce-orders?page=2&pageSize=2"
-                        }
-                      }
-                    }
-                  },
-                  "Lightspeed K Trial": {
-                    "value": {
-                      "results": [
-                        {
-                          "id": "A61465.1",
-                          "orderNumber": "A61465.1",
-                          "country": "AU ",
-                          "currency": "AUD",
-                          "createdDate": "2022-12-09T02:27:14Z",
-                          "closedDate": "2022-12-09T02:27:46Z",
-                          "totalAmount": 5,
-                          "totalRefund": 0,
-                          "totalTaxAmount": 0.45,
-                          "totalDiscount": 0,
-                          "totalGratuity": 0,
-                          "orderLineItems": [
-                            {
-                              "id": "S61465.1",
-                              "quantity": 1,
-                              "taxPercentage": 10,
-                              "totalAmount": 5,
-                              "totalTaxAmount": 0.45,
-                              "unitPrice": 4.5455,
-                              "taxes": [
-                                {
-                                  "taxComponentRef": {
-                                    "id": "GST10",
-                                    "name": "10% GST"
-                                  },
-                                  "taxAmount": 0.45
-                                }
-                              ],
-                              "productRef": {
-                                "id": "647208621834617",
-                                "name": "Hot Chocolate"
-                              },
-                              "discountAllocations": []
-                            }
-                          ],
-                          "payments": [
-                            {
-                              "id": "R61465.1_1_A61465.1_2022-12-09T02:27:46.273Z",
-                              "amount": 5,
-                              "currency": "AUD",
-                              "type": "Unknown",
-                              "status": "Paid",
-                              "dueDate": "0001-01-01T00:00:00",
-                              "createdDate": "2022-12-09T02:27:46",
-                              "modifiedDate": "2023-03-02T09:50:43"
-                            }
-                          ],
-                          "serviceCharges": [],
-                          "locationRef": {
-                            "id": "647208621834538",
-                            "name": "QA Shared - New Test Site"
-                          },
-                          "modifiedDate": "2023-03-08T13:49:34Z"
-                        },
-                        {
-                          "id": "A61465.2",
-                          "orderNumber": "A61465.2",
-                          "country": "AU ",
-                          "currency": "AUD",
-                          "createdDate": "2022-12-12T23:20:12Z",
-                          "closedDate": "2022-12-12T23:21:29Z",
-                          "totalAmount": 10,
-                          "totalRefund": 0,
-                          "totalTaxAmount": 0.91,
-                          "totalDiscount": 0,
-                          "totalGratuity": 0,
-                          "orderLineItems": [
-                            {
-                              "id": "S61465.2",
-                              "quantity": 1,
-                              "taxPercentage": 10,
-                              "totalAmount": 5,
-                              "totalTaxAmount": 0.46,
-                              "unitPrice": 4.5455,
-                              "taxes": [
-                                {
-                                  "taxComponentRef": {
-                                    "id": "GST10",
-                                    "name": "10% GST"
-                                  },
-                                  "taxAmount": 0.46
-                                }
-                              ],
-                              "productRef": {
-                                "id": "647208621834663",
-                                "name": "Royal"
-                              },
-                              "discountAllocations": []
-                            },
-                            {
-                              "id": "S61465.3",
-                              "quantity": 1,
-                              "taxPercentage": 10,
-                              "totalAmount": 5,
-                              "totalTaxAmount": 0.45,
-                              "unitPrice": 4.5455,
-                              "taxes": [
-                                {
-                                  "taxComponentRef": {
-                                    "id": "GST10",
-                                    "name": "10% GST"
-                                  },
-                                  "taxAmount": 0.45
-                                }
-                              ],
-                              "productRef": {
-                                "id": "647208621834623",
-                                "name": "Mocha"
-                              },
-                              "discountAllocations": []
-                            }
-                          ],
-                          "payments": [
-                            {
-                              "id": "R61465.2_1_A61465.2_2022-12-12T23:21:29.006Z",
-                              "amount": 10,
-                              "currency": "AUD",
-                              "type": "Unknown",
-                              "status": "Paid",
-                              "dueDate": "0001-01-01T00:00:00",
-                              "createdDate": "2022-12-12T23:21:29",
-                              "modifiedDate": "2023-03-02T09:50:43"
-                            }
-                          ],
-                          "serviceCharges": [],
-                          "locationRef": {
-                            "id": "647208621834538",
-                            "name": "QA Shared - New Test Site"
-                          },
-                          "modifiedDate": "2023-03-08T13:49:34Z"
-                        }
-                      ],
-                      "pageNumber": 1,
-                      "pageSize": 2,
-                      "totalResults": 24,
-                      "_links": {
-                        "current": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-orders?page=1&pageSize=2"
-                        },
-                        "self": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-orders"
-                        },
-                        "next": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-orders?page=2&pageSize=2"
                         }
                       }
                     }
@@ -82647,63 +82517,6 @@
                       "sourceModifiedDate": "2021-05-24T10:33:45Z"
                     }
                   },
-                  "Lightspeed K Trial": {
-                    "value": {
-                      "id": "A61465.1",
-                      "orderNumber": "A61465.1",
-                      "country": "AU ",
-                      "currency": "AUD",
-                      "createdDate": "2022-12-09T02:27:14Z",
-                      "closedDate": "2022-12-09T02:27:46Z",
-                      "totalAmount": 5,
-                      "totalRefund": 0,
-                      "totalTaxAmount": 0.45,
-                      "totalDiscount": 0,
-                      "totalGratuity": 0,
-                      "orderLineItems": [
-                        {
-                          "id": "S61465.1",
-                          "quantity": 1,
-                          "taxPercentage": 10,
-                          "totalAmount": 5,
-                          "totalTaxAmount": 0.45,
-                          "unitPrice": 4.5455,
-                          "taxes": [
-                            {
-                              "taxComponentRef": {
-                                "id": "GST10",
-                                "name": "10% GST"
-                              },
-                              "taxAmount": 0.45
-                            }
-                          ],
-                          "productRef": {
-                            "id": "647208621834617",
-                            "name": "Hot Chocolate"
-                          },
-                          "discountAllocations": []
-                        }
-                      ],
-                      "payments": [
-                        {
-                          "id": "R61465.1_1_A61465.1_2022-12-09T02:27:46.273Z",
-                          "amount": 5,
-                          "currency": "AUD",
-                          "type": "Unknown",
-                          "status": "Paid",
-                          "dueDate": "0001-01-01T00:00:00",
-                          "createdDate": "2022-12-09T02:27:46",
-                          "modifiedDate": "2023-03-02T09:50:43"
-                        }
-                      ],
-                      "serviceCharges": [],
-                      "locationRef": {
-                        "id": "647208621834538",
-                        "name": "QA Shared - New Test Site"
-                      },
-                      "modifiedDate": "2023-03-08T13:49:34Z"
-                    }
-                  },
                   "Mollie": {
                     "value": {
                       "id": "ord_2at3ck",
@@ -83346,38 +83159,6 @@
                       }
                     }
                   },
-                  "Lightspeed K Trial": {
-                    "value": {
-                      "results": [
-                        {
-                          "id": "647208621834260",
-                          "name": "Cash",
-                          "status": "Active",
-                          "modifiedDate": "2023-03-02T09:48:56Z"
-                        },
-                        {
-                          "id": "647208621834261",
-                          "name": "Credit Card",
-                          "status": "Active",
-                          "modifiedDate": "2023-03-02T09:48:56Z"
-                        }
-                      ],
-                      "pageNumber": 1,
-                      "pageSize": 2,
-                      "totalResults": 11,
-                      "_links": {
-                        "current": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-paymentMethods?page=1&pageSize=2"
-                        },
-                        "self": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-paymentMethods"
-                        },
-                        "next": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-paymentMethods?page=2&pageSize=2"
-                        }
-                      }
-                    }
-                  },
                   "Mollie": {
                     "value": {
                       "results": [
@@ -83619,14 +83400,6 @@
                       "modifiedDate": "2023-01-09T11:01:04Z"
                     }
                   },
-                  "Lightspeed K Trial": {
-                    "value": {
-                      "id": "647208621834260",
-                      "name": "Cash",
-                      "status": "Active",
-                      "modifiedDate": "2023-03-02T09:48:56Z"
-                    }
-                  },
                   "Mollie": {
                     "value": {
                       "id": "applepay",
@@ -83806,53 +83579,6 @@
                         },
                         "next": {
                           "href": "/companies/aae80eb3-1f56-41ca-a171-a59f9ee03b26/connections/4a5b633b-cd86-4715-a22b-62be98c4bcc5/data/commerce-payments?page=2&pageSize=2"
-                        }
-                      }
-                    }
-                  },
-                  "Lightspeed K Trial": {
-                    "value": {
-                      "results": [
-                        {
-                          "id": "1_A62084.1_2023-01-05T03:34:50.296Z",
-                          "amount": 0,
-                          "currency": "AUD",
-                          "paymentMethodRef": {
-                            "id": "0"
-                          },
-                          "type": "Unknown",
-                          "status": "Paid",
-                          "dueDate": "0001-01-01T00:00:00",
-                          "createdDate": "2023-01-05T03:34:50Z",
-                          "modifiedDate": "2023-03-02T09:50:43Z"
-                        },
-                        {
-                          "id": "R61465.1_1_A61465.1_2022-12-09T02:27:46.273Z",
-                          "amount": 5,
-                          "currency": "AUD",
-                          "paymentMethodRef": {
-                            "id": "647208621834714",
-                            "name": "LSPay - Mary"
-                          },
-                          "type": "Unknown",
-                          "status": "Paid",
-                          "dueDate": "0001-01-01T00:00:00",
-                          "createdDate": "2022-12-09T02:27:46Z",
-                          "modifiedDate": "2023-03-02T09:50:43Z"
-                        }
-                      ],
-                      "pageNumber": 1,
-                      "pageSize": 2,
-                      "totalResults": 26,
-                      "_links": {
-                        "current": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-payments?page=1&pageSize=2"
-                        },
-                        "self": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-payments"
-                        },
-                        "next": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-payments?page=2&pageSize=2"
                         }
                       }
                     }
@@ -84211,21 +83937,6 @@
                       "createdDate": "2021-05-24T10:35:08Z",
                       "modifiedDate": "2023-01-09T11:01:02Z",
                       "sourceModifiedDate": "2021-05-24T10:35:08Z"
-                    }
-                  },
-                  "Lightspeed K Trial": {
-                    "value": {
-                      "id": "1_A62084.1_2023-01-05T03:34:50.296Z",
-                      "amount": 0,
-                      "currency": "AUD",
-                      "paymentMethodRef": {
-                        "id": "0"
-                      },
-                      "type": "Unknown",
-                      "status": "Paid",
-                      "dueDate": "0001-01-01T00:00:00",
-                      "createdDate": "2023-01-05T03:34:50Z",
-                      "modifiedDate": "2023-03-02T09:50:43Z"
                     }
                   },
                   "Mollie": {
@@ -84840,60 +84551,6 @@
                         },
                         "next": {
                           "href": "/companies/aae80eb3-1f56-41ca-a171-a59f9ee03b26/connections/4a5b633b-cd86-4715-a22b-62be98c4bcc5/data/commerce-products?page=2&pageSize=2"
-                        }
-                      }
-                    }
-                  },
-                  "Lightspeed K Trial": {
-                    "value": {
-                      "results": [
-                        {
-                          "id": "647208621834539",
-                          "categorization": "Alcoholic beverages",
-                          "name": "Alcoholic beverages",
-                          "description": "Alcoholic beverages",
-                          "productCategoryRefs": [
-                            {
-                              "id": "647208621834281",
-                              "name": "Alcoholic beverages"
-                            }
-                          ],
-                          "isGiftCard": false,
-                          "variants": [],
-                          "createdDate": "0001-01-01T00:00:00",
-                          "modifiedDate": "2023-03-02T09:50:32Z",
-                          "status": "Published"
-                        },
-                        {
-                          "id": "647208621834542",
-                          "categorization": "NA beverages",
-                          "name": "NA beverages",
-                          "description": "NA beverages",
-                          "productCategoryRefs": [
-                            {
-                              "id": "647208621834282",
-                              "name": "NA beverages"
-                            }
-                          ],
-                          "isGiftCard": false,
-                          "variants": [],
-                          "createdDate": "0001-01-01T00:00:00",
-                          "modifiedDate": "2023-03-02T09:50:32Z",
-                          "status": "Published"
-                        }
-                      ],
-                      "pageNumber": 1,
-                      "pageSize": 2,
-                      "totalResults": 39,
-                      "_links": {
-                        "current": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-products?page=1&pageSize=2"
-                        },
-                        "self": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-products"
-                        },
-                        "next": {
-                          "href": "/companies/36e3213b-02f6-4264-96ce-6dd53ea69e57/connections/278ba962-466a-452b-92b0-4bdee3a23463/data/commerce-products?page=2&pageSize=2"
                         }
                       }
                     }
@@ -85886,25 +85543,6 @@
                       "createdDate": "0001-01-01T00:00:00",
                       "modifiedDate": "2023-01-09T11:01:03Z",
                       "sourceModifiedDate": "2021-05-24T15:50:55Z",
-                      "status": "Published"
-                    }
-                  },
-                  "Lightspeed K Trial": {
-                    "value": {
-                      "id": "647208621834539",
-                      "categorization": "Alcoholic beverages",
-                      "name": "Alcoholic beverages",
-                      "description": "Alcoholic beverages",
-                      "productCategoryRefs": [
-                        {
-                          "id": "647208621834281",
-                          "name": "Alcoholic beverages"
-                        }
-                      ],
-                      "isGiftCard": false,
-                      "variants": [],
-                      "createdDate": "0001-01-01T00:00:00",
-                      "modifiedDate": "2023-03-02T09:50:32Z",
                       "status": "Published"
                     }
                   },
@@ -119088,7 +118726,7 @@
               "results": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/Company"
+                  "$ref": "#/components/schemas/CompanyListItem"
                 }
               }
             }
@@ -119140,6 +118778,12 @@
                 "format": "uri",
                 "description": "The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.",
                 "example": "https://link.codat.io/company/27628208-459c-46a2-a705-5641ce25f739"
+              },
+              "redirectExpiryUtc": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.",
+                "example": "2022-11-10T11:45:18Z"
               },
               "lastSync": {
                 "$ref": "#/components/schemas/DateTime",
@@ -119241,6 +118885,7 @@
             "id": "0498e921-9b53-4396-a412-4f2f5983b0a2",
             "name": "string",
             "redirect": "https://link.codat.io/company/27628208-459c-46a2-a705-5641ce25f739",
+            "redirectExpiryUtc": "2022-10-27T10:53:29Z",
             "lastSync": "2022-01-01T12:00:00.000Z",
             "created": "2022-01-01T12:00:00.000Z",
             "createdByUserName": "string",
@@ -119259,6 +118904,7 @@
                 "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                 "platformName": "Basiq",
                 "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                 "status": "Linked",
                 "lastSync": "2022-10-27T10:22:43.6464237Z",
                 "created": "2022-10-27T09:53:29Z",
@@ -119270,6 +118916,120 @@
               "lending"
             ]
           }
+        ]
+      },
+      "CompanyListItem": {
+        "title": "Company list item",
+        "description": "A company returned by [List companies](https://docs.codat.io/lending-api#/operations/list-companies). Its `redirect` Link URL may be omitted.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/parameters/companyId/schema"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/name"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/description"
+          },
+          "redirect": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/redirect"
+          },
+          "redirectExpiryUtc": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/redirectExpiryUtc"
+          },
+          "lastSync": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/lastSync"
+          },
+          "created": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "createdByUserName": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/createdByUserName"
+          },
+          "products": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/products"
+          },
+          "tags": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/tags"
+          },
+          "ownerUserIds": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/ownerUserIds"
+          },
+          "referenceParentCompany": {
+            "$ref": "#/components/schemas/Company/definitions/companyReference",
+            "nullable": true,
+            "description": "The parent entity or controlling organization of this company. Null if the company has no parent."
+          },
+          "referenceSubsidiaryCompanies": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/referenceSubsidiaryCompanies"
+          },
+          "dataConnections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyListItemConnection"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "CompanyListItemConnection": {
+        "title": "Company list item connection",
+        "description": "A data connection returned by [List companies](https://docs.codat.io/lending-api#/operations/list-companies). Its `linkUrl` may be omitted.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/parameters/connectionId/schema"
+          },
+          "integrationId": {
+            "$ref": "#/components/schemas/Connection/properties/integrationId"
+          },
+          "integrationKey": {
+            "$ref": "#/components/schemas/Connection/properties/integrationKey"
+          },
+          "sourceId": {
+            "$ref": "#/components/schemas/Connection/properties/sourceId"
+          },
+          "sourceType": {
+            "$ref": "#/components/schemas/Connection/properties/sourceType"
+          },
+          "platformName": {
+            "$ref": "#/components/schemas/Connection/properties/platformName"
+          },
+          "linkUrl": {
+            "$ref": "#/components/schemas/Connection/properties/linkUrl"
+          },
+          "linkUrlExpiryUtc": {
+            "$ref": "#/components/schemas/Connection/properties/linkUrlExpiryUtc"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Connection/definitions/dataConnectionStatus"
+          },
+          "lastSync": {
+            "$ref": "#/components/schemas/Connection/properties/lastSync"
+          },
+          "created": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "dataConnectionErrors": {
+            "$ref": "#/components/schemas/Connection/properties/dataConnectionErrors"
+          },
+          "connectionInfo": {
+            "$ref": "#/components/schemas/Connection/properties/connectionInfo"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "integrationId",
+          "sourceId",
+          "platformName",
+          "status",
+          "created",
+          "sourceType"
         ]
       },
       "CompanyRequestBody": {
@@ -119367,6 +119127,12 @@
             "format": "uri",
             "description": "The link URL your customers can use to authorize access to their business application.",
             "example": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/2e2eb431-c1fa-4dc9-93fa-d29781c12bcd/start"
+          },
+          "linkUrlExpiryUtc": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.",
+            "example": "2022-10-27T10:53:29Z"
           },
           "status": {
             "$ref": "#/components/schemas/Connection/definitions/dataConnectionStatus"
@@ -119473,6 +119239,7 @@
           "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
           "platformName": "Basiq",
           "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+          "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
           "status": "Linked",
           "lastSync": "2022-10-27T10:22:43.6464237Z",
           "created": "2022-10-27T09:53:29Z",
