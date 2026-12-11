@@ -1,35 +1,42 @@
 ---
-title: "Upcoming 2027-09-13: Xero granular scopes and changes to Journals and Bank Transactions"
+title: "Upcoming 2027-09-13: Xero granular scopes and changes to Journal entries, Cash flow statement, and Bank transactions"
 date: "2026-12-10"
 tags: ["Deprecation", "Xero"]
-description: "Xero is retiring its broad API scopes on 13 September 2027. Journals will need an Advanced tier app or a Financial Services contract, and Bank Transactions will no longer be available for Xero connections."
+description: "Xero is retiring its broad API scopes on 13 September 2027. Codat is moving all clients to granular scopes ahead of that date, which affects the Journal entries, Cash flow statement, and Bank transactions data types for Xero connections."
 authors: habbajobir
 ---
 
-Xero is replacing its broad OAuth 2.0 scopes with a set of [granular scopes](/integrations/accounting/xero/partner-certification/scopes#about-xeros-granular-scopes). The old scopes stop working on **13 September 2027**. Most clients don't need to do anything beyond relinking their Xero connections, but clients that read **Journals** or **Bank Transactions** from Xero are affected.
+Xero is replacing its broad OAuth 2.0 scopes with a set of [granular scopes](/integrations/accounting/xero/partner-certification/scopes#about-xeros-granular-scopes), and the old scopes stop working on **13 September 2027**. We're moving all clients to granular scopes ahead of that date. When your client is moved, three Codat data types are affected for Xero connections: **Journal entries**, **Cash flow statement**, and **Bank transactions**.
 
 <!--truncate-->
 
 ## What's changing
 
-Xero is moving all apps from broad scopes, such as `accounting.transactions`, to granular scopes that only grant access to the data an app needs. Alongside this change, Xero is updating its [developer pricing and access policy](https://developer.xero.com/pricing). Two Codat data types are affected for Xero connections.
+Xero is moving all apps from broad scopes, such as `accounting.transactions`, to granular scopes that only grant access to the data an app needs. Alongside this change, Xero is updating its [developer pricing and access policy](https://developer.xero.com/pricing).
 
-### Journals
+We're moving all clients to granular scopes ahead of Xero's 13 September 2027 cut-off. The changes below apply to your Xero connections as soon as your client is moved, not on Xero's cut-off date.
 
-Reading journals from Xero requires the `accounting.journals.read` scope. Under Xero's new model, this scope is only available to:
+### Journal entries and Cash flow statement
+
+Codat builds two data types for Xero from Xero's Journals endpoint:
+
+- Journal entries (`journalEntries`)
+- Cash flow statement (`cashFlowStatement`)
+
+Reading Xero's Journals endpoint requires the `accounting.journals.read` scope. Under Xero's new model, this scope is only available to:
 
 - **Ecosystem (App Store) partners** on Xero's **Advanced** tier. The Advanced tier requires app certification, a security assessment, and Xero's approval of your use case for the Journals endpoint.
 - **Financial Services partners** with a Financial Services contract in place with Xero.
 
-If your Xero app was created on or after 2 March 2026, linking a company with the Journals scope enabled will fail unless your app meets these requirements. We'll only enable the Journals scope for clients who confirm they meet them.
+When your client is moved, `journalEntries` and `cashFlowStatement` stop being available for your Xero connections, unless you've confirmed to us that you meet these requirements. If your Xero app was created on or after 2 March 2026, linking a company with the Journals scope enabled will fail unless your app meets them.
 
 This change doesn't affect manual journals.
 
-### Bank Transactions
+### Bank transactions
 
-Codat builds the Bank Transactions data type for Xero from Xero's bank statement report. Xero is deprecating this report, and there's no equivalent data available under the granular scopes.
+Codat builds the Bank transactions data type (`bankTransactions`) for Xero from Xero's bank statement report. Xero is deprecating this report, and there's no equivalent data available under the granular scopes.
 
-As a result, Bank Transactions (`GET /companies/{companyId}/connections/{connectionId}/data/bankAccounts/{accountId}/bankTransactions`) will no longer be available for Xero connections. Codat doesn't offer an alternative source for this data.
+When your client is moved, Bank transactions (`GET /companies/{companyId}/connections/{connectionId}/data/bankAccounts/{accountId}/bankTransactions`) stops being available for your Xero connections. Codat doesn't offer an alternative source for this data.
 
 The following are **not** affected:
 
@@ -38,23 +45,27 @@ The following are **not** affected:
 
 ## Action required
 
-If you don't read Journals or Bank Transactions from Xero, **no action is required** beyond making sure your customers relink their Xero connections before 13 September 2027, as described below.
+If you don't read `journalEntries`, `cashFlowStatement`, or `bankTransactions` from Xero, **no action is required** until we let you know your client has been moved.
 
-If you read **Journals** from Xero, do one of the following before 13 September 2027:
+If you read `journalEntries` or `cashFlowStatement` from Xero, contact your Codat account manager or our [support team](mailto:support@codat.io) to confirm one of the following:
 
-- Confirm your Xero app is on the Advanced tier and certified, and that Xero has approved your use of the Journals endpoint.
-- Confirm you have a Financial Services contract in place with Xero.
+- Your Xero app is on the Advanced tier and certified, and Xero has approved your use of the Journals endpoint.
+- You have a Financial Services contract in place with Xero.
 
-Once you've confirmed either of these, let your Codat account manager or our [support team](mailto:support@codat.io) know so we can keep the Journals scope enabled. If you don't meet these requirements, contact Xero directly.
+We'll keep these data types available for your Xero connections once you've confirmed. If you don't meet these requirements, contact Xero directly.
 
-If you read **Bank Transactions** from Xero, review where you use this data and plan to stop relying on it before 13 September 2027.
+If you read `bankTransactions` from Xero, stop relying on this data before your client is moved.
 
-Codat sets scopes when a company links. Existing connections keep their current scopes until they're reauthorized, so your customers need to relink their Xero connections with the new granular scopes before 13 September 2027.
+### Relinking Xero connections
+
+Codat sets scopes when a company links, based on whether your client has been moved to granular scopes. Relinking before your client is moved requests the old broad scopes, so your customers would need to relink again.
+
+Once we've moved your client, we'll let you know when to ask your customers to relink their Xero connections. They must relink before 13 September 2027.
 
 If you have questions or need assistance, reach out to your dedicated Codat representative or contact our [support team](mailto:support@codat.io).
 
 ## Expected impact if no action is taken
 
-On 13 September 2027, Xero will stop accepting the old broad scopes. Xero connections that haven't been relinked with granular scopes will stop syncing.
+When your client is moved to granular scopes, `bankTransactions` stops being available for your Xero connections. `journalEntries` and `cashFlowStatement` also stop being available, unless you've confirmed you meet Xero's requirements for the Journals endpoint.
 
-If you read Journals and don't meet Xero's requirements, Journals will no longer sync for your Xero connections. Bank Transactions will no longer be available for any Xero connection.
+On 13 September 2027, Xero will stop accepting the old broad scopes. Xero connections that haven't been relinked with granular scopes by then will stop syncing.

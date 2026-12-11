@@ -44,4 +44,4 @@ The `accounting.journals.read` scope is only available to apps on Xero's **Advan
 
 Financial Services partners with a Financial Services contract in place with Xero can access the Journals endpoint without moving to the Advanced tier.
 
-This requirement doesn't apply to manual journals (`accounting.manualjournals`). For details of how this change affects Journals and Bank Transactions for Xero connections, see our [update on Xero granular scopes](/updates/261210-xero-granular-scopes-deprecation).
+This requirement doesn't apply to manual journals (`accounting.manualjournals`). For details of how this change affects the Journal entries, Cash flow statement, and Bank transactions data types for Xero connections, see our [update on Xero granular scopes](/updates/261210-xero-granular-scopes-deprecation).
