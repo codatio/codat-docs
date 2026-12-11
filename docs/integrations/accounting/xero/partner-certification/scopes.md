@@ -16,7 +16,7 @@ We have mapped out the Xero scopes that apply to each specific Codat use case in
 
 Xero is replacing its broad OAuth 2.0 scopes — most notably `accounting.transactions` — with a set of more granular scopes, so your app requests only the data it needs.
 
-If you create a new Xero app on or after **March 2, 2026**, you must use the new granular scopes from day one. If your app already exists, you can begin requesting the granular scopes from **April 2026**, and you must complete your migration by **September 2027**.
+If you create a new Xero app on or after **March 2, 2026**, you must use the new granular scopes from day one. If your app already exists, you can begin requesting the granular scopes from **April 2026**, and you must complete your migration by **September 13, 2027**.
 
 Granular scopes aren't applied to existing tokens automatically. Because your app is requesting a different set of permissions, each customer connection requires fresh, explicit consent, and you'll need customers to reauthenticate with the granular apps.
 
@@ -40,4 +40,8 @@ For full details, see Xero's [Granular Scopes FAQs](https://developer.xero.com/f
 
 ### A note on the Xero Advanced tier
 
-The `accounting.journals.read` scope is only available to apps on Xero's **Advanced** tier. If your use case requires it, confirm your Xero subscription level before submitting for certification.
+The `accounting.journals.read` scope is only available to apps on Xero's **Advanced** tier. The Advanced tier requires app certification, a security assessment, and Xero's approval of your use case for the Journals endpoint. If your use case requires it, confirm your Xero subscription level before submitting for certification.
+
+Financial Services partners with a Financial Services contract in place with Xero can access the Journals endpoint without moving to the Advanced tier.
+
+This requirement doesn't apply to manual journals (`accounting.manualjournals`). For details of how this change affects the Journal entries, Cash flow statement, and Bank transactions data types for Xero connections, see our [update on Xero granular scopes](/updates/261210-xero-granular-scopes-deprecation).

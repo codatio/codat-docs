@@ -23,7 +23,7 @@ For help with completing these tasks, see [Enable the Sage Bank Feeds integratio
 
 First, configure the Sage Bank Feeds integration to use your web app's URL as the authorization redirect URL.
 
-1. In the Codat Portal, go to the <a className="external" href="https://app-integration.codat.io/settings/integrations/bankfeeds" target="_blank">**Bank feed integrations**</a> page.
+1. In the Codat Portal, go to the <a className="external" href="https://app.codat.io/settings/integrations/bankfeeds" target="_blank">**Bank feed integrations**</a> page.
 
 2. Click **Manage** next to **Sage Bank Feeds**.
 
