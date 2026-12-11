@@ -377,7 +377,7 @@ res, err := platformClient.Companies.List(ctx, operations.ListCompaniesRequest{
 
 :::caution Link URLs in List companies
 
-From 2 April 2027, [List companies](/platform-api#/operations/list-companies) returns the company's `redirect` and each data connection's `linkUrl` only when you set `includeLinkUrls=true`. If you read Link URLs from the list, add `includeLinkUrls=true` to your requests now so nothing changes for you on that date. [Get company](/platform-api#/operations/get-company) still returns them.
+From 2 April 2027, [List companies](/platform-api#/operations/list-companies) returns the company's `redirect` and each data connection's `linkUrl` only when you set `includeLinkUrls=true`. If you read Link URLs from the list, add `includeLinkUrls=true` to your requests now so nothing changes for you on that date. [Get company](/platform-api#/operations/get-company) still returns them. The `redirectExpiryUtc` and `linkUrlExpiryUtc` expiry fields are returned alongside the URLs.
 :::
 
 ### View company owners
@@ -390,7 +390,7 @@ You assign and manage owners in the Codat Portal. The [Create company](/platform
 
 Once you've created the company, they'll need to give you permission to read their data from a given source, like their accounting software. There are several approaches to doing this, but for simplicity we've just covered our out-of-the-box [hosted link](/auth-flow/authorize-hosted-link) approach.
 
-Send the user to the `redirect` URL returned in the previous step. They will be sent to [Link](/auth-flow/authorize-hosted-link) where they can select their accounting software and complete the linking process.
+Send the user to the `redirect` URL returned in the previous step. They will be sent to [Link](/auth-flow/authorize-hosted-link) where they can select their accounting software and complete the linking process. The URL can only be used once and, if `redirectExpiryUtc` is present, stops working at that time. If it has expired or been used, call [Get company](/platform-api#/operations/get-company) again for a fresh URL. See [Link URL expiry](/auth-flow/authorize-hosted-link#link-url-expiry).
 
 Once the user has completed the Link flow, the Codat platform will redirect them to the redirect URL you have configured in the **Settings > Auth flow > Link** in the Codat Portal. This URL can include the Codat `companyId` as well as any other custom query parameters.
 

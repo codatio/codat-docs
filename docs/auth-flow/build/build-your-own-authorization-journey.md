@@ -65,7 +65,7 @@ We advise using the assets provided by Codat because they meet the requirements 
 
 Next, direct your customer to enter their credentials and authorize your connection with their selected platform.
 
-To do that, create a data connection using the [Create connection](/platform-api#/operations/create-connection) endpoint. In response, you will receive a `linkUrl`.
+To do that, create a data connection using the [Create connection](/platform-api#/operations/create-connection) endpoint. In response, you will receive a `linkUrl`. If the URL expires, the response also includes `linkUrlExpiryUtc`, the UTC time the URL stops working.
 
 Direct your user to the `linkUrl`. The page will prompt them to enter their credentials for the third-party platform, authorizing the connection and activating it in Codat.
 
@@ -74,7 +74,7 @@ Direct your user to the `linkUrl`. The page will prompt them to enter their cred
 Link URLs now have one-time passwords (OTP) appended to them. As a result, they behave as follows:
 
 - Your customers aren't able to use the same Link URL more than once.
-- Company-specific and connection-specific Link URLs expire after one day even if they weren't used.
+- Company-specific and connection-specific Link URLs expire after the period set in your Link settings, even if they weren't used. The default is 7 days. See [Link URL expiry](/auth-flow/authorize-hosted-link#link-url-expiry).
 
 Contact your account manager if you want to disable these measures.
 

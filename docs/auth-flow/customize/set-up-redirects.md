@@ -14,6 +14,11 @@ Once your customers have successfully authorized the connection to their data vi
 - [Redirect with custom query parameters](#redirect-with-custom-query-parameters)
 - [Redirect with reserved query parameters](#redirect-with-reserved-query-parameters)
 
+:::caution Expired and used Link URLs
+
+Redirects only apply to customers who reach the end of the Link flow. If your customer opens a Link URL that has expired or has already been used, Link always shows its own page explaining that the link is no longer valid. Your customer isn't sent to your redirect URL, and no reason is passed to it. To learn more, see [Link URL expiry](/auth-flow/authorize-hosted-link#link-url-expiry).
+:::
+
 :::note See an example
 
 Not sure how to handle the params in your website? [See an example here](https://github.com/mcclowes/hosted-link-redirect-page).
