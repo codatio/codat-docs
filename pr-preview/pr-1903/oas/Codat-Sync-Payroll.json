@@ -472,6 +472,7 @@
                       "description": "",
                       "platform": "",
                       "redirect": "https://link.codat.io/company/ab12c58d-a678-4ebf-a159-ae99e1807bd0",
+                      "redirectExpiryUtc": "2022-11-10T11:45:18Z",
                       "dataConnections": [],
                       "created": "2022-11-10T10:45:18.1950523Z",
                       "createdByUserName": "Dan Tzabar",
@@ -773,6 +774,7 @@
                       "description": "",
                       "platform": "",
                       "redirect": "https://link.codat.io/company/ab12c58d-a678-4ebf-a159-ae99e1807bd0",
+                      "redirectExpiryUtc": "2022-11-10T11:45:18Z",
                       "dataConnections": [],
                       "created": "2022-11-10T10:45:18Z",
                       "createdByUserName": "Dan Tzabar",
@@ -1033,6 +1035,7 @@
                       "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                       "platformName": "Basiq",
                       "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                      "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                       "status": "Linked",
                       "lastSync": "2022-10-27T10:22:43.6464237Z",
                       "created": "2022-10-27T09:53:29Z",
@@ -1100,6 +1103,7 @@
                       "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                       "platformName": "Basiq",
                       "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                      "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                       "status": "Linked",
                       "lastSync": "2022-10-27T10:22:43.6464237Z",
                       "created": "2022-10-27T09:53:29Z",
@@ -15165,6 +15169,12 @@
                 "description": "The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.",
                 "example": "https://link.codat.io/company/27628208-459c-46a2-a705-5641ce25f739"
               },
+              "redirectExpiryUtc": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.",
+                "example": "2022-11-10T11:45:18Z"
+              },
               "lastSync": {
                 "$ref": "#/components/schemas/Connection/properties/created",
                 "nullable": true
@@ -15265,6 +15275,7 @@
             "id": "0498e921-9b53-4396-a412-4f2f5983b0a2",
             "name": "string",
             "redirect": "https://link.codat.io/company/27628208-459c-46a2-a705-5641ce25f739",
+            "redirectExpiryUtc": "2022-10-27T10:53:29Z",
             "lastSync": "2022-01-01T12:00:00.000Z",
             "created": "2022-01-01T12:00:00.000Z",
             "createdByUserName": "string",
@@ -15283,6 +15294,7 @@
                 "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                 "platformName": "Basiq",
                 "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                 "status": "Linked",
                 "lastSync": "2022-10-27T10:22:43.6464237Z",
                 "created": "2022-10-27T09:53:29Z",
@@ -15447,6 +15459,9 @@
           "redirect": {
             "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/redirect"
           },
+          "redirectExpiryUtc": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/redirectExpiryUtc"
+          },
           "lastSync": {
             "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/lastSync"
           },
@@ -15510,6 +15525,9 @@
           },
           "linkUrl": {
             "$ref": "#/components/schemas/Connection/properties/linkUrl"
+          },
+          "linkUrlExpiryUtc": {
+            "$ref": "#/components/schemas/Connection/properties/linkUrlExpiryUtc"
           },
           "status": {
             "$ref": "#/components/schemas/Connection/definitions/dataConnectionStatus"
@@ -15634,6 +15652,12 @@
             "description": "The link URL your customers can use to authorize access to their business application.",
             "example": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/2e2eb431-c1fa-4dc9-93fa-d29781c12bcd/start"
           },
+          "linkUrlExpiryUtc": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.",
+            "example": "2022-10-27T10:53:29Z"
+          },
           "status": {
             "$ref": "#/components/schemas/Connection/definitions/dataConnectionStatus"
           },
@@ -15745,6 +15769,7 @@
           "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
           "platformName": "Basiq",
           "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+          "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
           "status": "Linked",
           "lastSync": "2022-10-27T10:22:43.6464237Z",
           "created": "2022-10-27T09:53:29Z",
