@@ -68,6 +68,10 @@ Provide a scheduling link, such as a Calendly page, that your customers can use 
 
 Let your customers review and manage their existing connections within Link. When enabled, companies that have already connected at least one platform see the manage connections screen when they open Link. The screen is only shown when Link is initialized with an `accessToken` for the company. You can also customize the title and subtitle of this screen.
 
+#### Link expiry
+
+Set how long one-time Link URLs stay valid. The default is 7 days, and you can choose between 1 and 14 days. The setting appears under **One-time Link URLs** and applies only to Link URLs generated after you change it. URLs that were already generated keep their original expiry. To learn more, see [Link URL expiry](/auth-flow/authorize-hosted-link#link-url-expiry).
+
 #### Mobile support warning
 
 Let your users know that some integrations are not optimized or will not connect via mobile when accessing the connection journey on mobile.

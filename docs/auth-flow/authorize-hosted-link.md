@@ -63,7 +63,8 @@ Review the parameters in the example response to creating a new company:
 From the response, retain the following:
 
 - `companyId`, because you will need it for directing your customers to Link and managing their connections;
-- `redirect` URL value, because you will use this URL in your app to direct the customer to start their Link journey.
+- `redirect` URL value, because you will use this URL in your app to direct the customer to start their Link journey;
+- `redirectExpiryUtc`, if present, because it tells you when the `redirect` URL stops working. See [Link URL expiry](#link-url-expiry).
 
 Once your customer finishes the Link flow, they will be redirected back to the URL you have set in the [Link settings](/auth-flow/customize/set-up-redirects). You can also present your customer with a confirmation screen that shows the platforms they have linked.
 
@@ -73,7 +74,7 @@ To enhance your Hosted Link experience, [set up a webhook](/using-the-api/webhoo
 
 #### Manage existing users with active connections
 
-Direct the user to the `redirect` Link URL that you can retrieve from a company's metadata. This allows them to modify their existing connections via the Hosted Link UI.
+Direct the user to the `redirect` Link URL that you can retrieve from a company's metadata. This allows them to modify their existing connections via the Hosted Link UI. If the URL has expired or has already been used, call [Get company](/platform-api#/operations/get-company) again to get a fresh one.
 
 If you create a new company and establish a new connection for a customer previously connected, you may be billed for it based on your contract.
 
@@ -81,18 +82,25 @@ If you create a new company and establish a new connection for a customer previo
 
 When a user initiates a connection but fails to authorize access to their financial platform, a data connection is created in a [pending status](/core-concepts/connections#data-connection-status) in the respective Codat company.
 
-In this scenario, allow your user to authorize this connection by sending them directly to the third-party authentication screen. Use the `linkUrl` value from the `dataConnections` array in the company's metadata. This will prompt the user to authorize the connection to their financial platform.
+In this scenario, allow your user to authorize this connection by sending them directly to the third-party authentication screen. Use the `linkUrl` value from the `dataConnections` array in the company's metadata. This will prompt the user to authorize the connection to their financial platform. If the `linkUrl` expires, the data connection also returns `linkUrlExpiryUtc`, the UTC time the URL stops working.
 
 ## Use URL to initiate Link
 
-You can request additional security measures within Hosted Link. Link URLs can have a one-time password (OTP) added as a query parameter to limit the validity and number of uses of these URLs. Contact your account manager if you want to enable these measures.
+You can request additional security measures within Hosted Link. Link URLs can have a one-time password (OTP) added as a query parameter to limit the validity and number of uses of these URLs. To turn them on, enable **One-time Link URLs** in the Portal under **[Settings > Auth flow > Link > Onboarding](https://app.codat.io/settings/link-settings/onboarding)**.
 
-:::tip Link validity
-Link URLs enhanced by OTPs behave as follows:
+#### Link URL expiry
+
+Company-specific and connection-specific Link URLs enhanced by OTPs behave as follows:
 
 - Your customers aren't able to use the same Link URL more than once.
-- Company-specific and connection-specific Link URLs expire after one day even if they weren't used.
-  :::
+- The URL expires after the period set in [Link expiry](/auth-flow/customize/customize-link#link-expiry), even if it wasn't used. The default is 7 days, and you can choose between 1 and 14 days in the same Portal settings.
+- A change to the expiry period applies only to Link URLs generated after the change. Existing URLs keep the expiry they were created with.
+
+To see when a URL expires, read `redirectExpiryUtc` on the company and `linkUrlExpiryUtc` on each data connection. Both are UTC timestamps and are absent when the URL doesn't expire. The [`company.created`](/platform-api#/webhooks/company.created/post) webhook also includes `redirectExpiryUtc`.
+
+When a URL has expired or has been used, call [Get company](/platform-api#/operations/get-company) again. The response contains a fresh Link URL with a new expiry.
+
+If your customer opens a Link URL that has expired or has already been used, Link shows its own page telling them the link is no longer valid, so they can ask you for a new one. This happens even if you've set up [redirects](/auth-flow/customize/set-up-redirects): Link doesn't send your customer to your redirect URL and doesn't pass the reason to it.
 
 #### Use the Hosted Link URL
 
