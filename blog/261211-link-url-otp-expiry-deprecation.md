@@ -23,9 +23,9 @@ Link URLs without an OTP are deprecated and will be removed. A URL without an OT
 
 Switch to using Link URLs with an OTP. Use the Link URL that Codat issues for each company in the [Codat Portal](https://app.codat.io/companies).
 
-Request the URL when you are ready to share it, because it expires. The default expiry is 7 days, and you will be able to set it to up to 14 days in the **Link expiry** setting in the Portal.
+Request the URL when you are ready to share it, because it expires. The default expiry is 7 days, and you will be able to set it to up to 14 days in the **Link expiry** setting in the Portal, under **Settings > Auth flow > Link > Onboarding**.
 
-![The Link expiry setting in the Codat Portal, with a dropdown to choose how many days each Link URL stays valid](/img/updates/261211-portal-link-expiry-setting.png)
+![The Link expiry setting on the Onboarding tab of the Link settings page in the Codat Portal, with a dropdown to choose how many days each Link URL stays valid](/img/updates/261211-portal-link-expiry-setting.png)
 
 ## Action required
 
