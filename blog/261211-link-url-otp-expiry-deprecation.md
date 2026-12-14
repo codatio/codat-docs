@@ -14,18 +14,27 @@ Codat is making one-time passwords (OTPs) mandatory on every Link URL. A Link UR
 
 Today, a Link URL can be issued in two ways:
 
-- **With a one-time password:** the URL carries an OTP that is exchanged for a session when the business opens it. The URL expires after a set period.
+- **With a one-time password:** the URL carries an OTP that is exchanged for a session when the business opens it. The URL can only be used once and expires after a set period.
 - **Without a one-time password:** the URL doesn't carry a unique OTP.
 
 Link URLs without an OTP are deprecated and will be removed. A URL without an OTP works for anyone who holds it for as long as the company exists, so it cannot be made secure. From the removal date, every Link URL Codat issues will carry an OTP and expire.
 
+This also applies to the generic invite links created by the Invite Company flow in the Portal, which can't carry an OTP. See the [Invite Company deprecation notice](/updates/261201-invite-company-deprecation) for details.
+
 ## Alternatives
 
-Switch to using Link URLs with an OTP. Use the Link URL that Codat issues for each company in the [Codat Portal](https://app.codat.io/companies). Request the URL when you are ready to share it, because it expires.
+Switch to using Link URLs with an OTP. Use the Link URL that Codat issues for each company, either from the company in the [Codat Portal](https://app.codat.io/companies) or from the API:
+
+- The `redirect` property returned by the [Create company](/platform-api#/operations/create-company) and [Get company](/platform-api#/operations/get-company) endpoints.
+- The `linkUrl` property of a connection returned by the [Get connection](/platform-api#/operations/get-connection) endpoint.
+
+Both carry an OTP in the `link.otp` query parameter and expire. Request the URL just before you share it, and don't store it for later use.
 
 ## Action required
 
-Every Link URL will now carry an expiry. You can choose how long Link URLs stay valid in the **Link expiry** setting in the Portal, under **Settings > Auth flow > Link > Onboarding**. The default is 7 days, and you will be able to set it to up to 14 days.
+From 2 April 2027, every Link URL will carry an expiry. You can choose how long Link URLs stay valid in the **Link expiry** setting in the Portal, under **Settings > Auth flow > Link > Onboarding**. You can set it from 1 to 14 days, and the default is 7 days. The setting is available now, so we recommend turning it on and testing it before the removal date.
+
+If you already use Link URLs with an OTP, they keep their current 1-day expiry until you change the setting.
 
 ![The Link expiry setting on the Onboarding tab of the Link settings page in the Codat Portal, with a dropdown to choose how many days each Link URL stays valid](/img/updates/261211-portal-link-expiry-setting.png)
 
@@ -34,6 +43,8 @@ To prepare for the change:
 - Choose a Link expiry that gives your customers enough time to connect.
 - Tell your customers how long their Link URL is valid each time you share one, so they connect before it expires.
 - If a Link URL expires before a business connects, share a new one from the Portal.
+- If you get Link URLs from the API, request a new one each time you share it instead of storing it.
+- If your code adds query parameters to Link URLs, for example `link.showSandboxIntegrations=false`, make sure it handles URLs that already contain a query string.
 
 If you have questions or need assistance, reach out to your dedicated Codat representative or contact our [support team](mailto:support@codat.io).
 
