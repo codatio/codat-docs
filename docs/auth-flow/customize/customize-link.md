@@ -70,7 +70,7 @@ Let your customers review and manage their existing connections within Link. Whe
 
 #### Link expiry
 
-Set how long one-time Link URLs stay valid. The default is 7 days, and you can choose between 1 and 14 days. The setting appears under **One-time Link URLs** and applies only to Link URLs generated after you change it. URLs that were already generated keep their original expiry. To learn more, see [Link URL expiry](/auth-flow/authorize-hosted-link#link-url-expiry).
+Turn on **Link expiry** to make Link URLs single-use and set how long they stay valid. The default is 7 days, and you can choose between 1 and 14 days. The setting is in **[Settings > Auth flow > Link > Onboarding](https://app.codat.io/settings/link-settings/onboarding)** and the chosen period applies only to Link URLs generated after you change it. URLs that were already generated keep their original expiry. To learn more, see [Link URL expiry](/auth-flow/authorize-hosted-link#link-url-expiry).
 
 #### Mobile support warning
 

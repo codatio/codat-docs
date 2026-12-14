@@ -86,7 +86,7 @@ In this scenario, allow your user to authorize this connection by sending them d
 
 ## Use URL to initiate Link
 
-You can request additional security measures within Hosted Link. Link URLs can have a one-time password (OTP) added as a query parameter to limit the validity and number of uses of these URLs. To turn them on, enable **One-time Link URLs** in the Portal under **[Settings > Auth flow > Link > Onboarding](https://app.codat.io/settings/link-settings/onboarding)**.
+You can request additional security measures within Hosted Link. Link URLs can have a one-time password (OTP) added as a query parameter to limit the validity and number of uses of these URLs. To turn them on, enable **Link expiry** in the Portal under **[Settings > Auth flow > Link > Onboarding](https://app.codat.io/settings/link-settings/onboarding)**.
 
 #### Link URL expiry
 
