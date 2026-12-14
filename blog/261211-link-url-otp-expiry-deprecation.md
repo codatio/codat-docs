@@ -34,7 +34,7 @@ Both carry an OTP as a query parameter and expire. Request the URL just before y
 
 From 2 April 2027, every Link URL will carry an expiry. You can choose how long Link URLs stay valid in the **Link expiry** setting in the Portal, under **Settings > Auth flow > Link > Onboarding**. You can set it from 1 to 14 days, and the default is 7 days.
 
-The setting is available in the Portal now, but the expiry you choose only takes effect from 2 April 2027. If you turn it on before then, Link URLs you create will last 1 day, whatever you select.
+The setting is available in the Portal now. As soon as you turn it on, Link URLs you create expire after the period you choose, so you can switch it on and test it before the removal date.
 
 If you already use Link URLs with an OTP, they keep their current 1-day expiry until you change the setting.
 
