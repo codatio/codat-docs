@@ -23,7 +23,7 @@ This also applies to the generic invite links created by the Invite Company flow
 
 ## Alternatives
 
-Switch to using Link URLs with an OTP. Use the Link URL that Codat issues for each company, either from the company in the [Codat Portal](https://app.codat.io/companies) or from the API:
+Turn on **Link expiry** in the Portal. Once it's on, the Link URLs Codat issues carry an OTP and expire. Use the Link URL that Codat issues for each company, either from the company in the [Codat Portal](https://app.codat.io/companies) or from the API:
 
 - The `redirect` property returned by the [Create company](/platform-api#/operations/create-company) and [Get company](/platform-api#/operations/get-company) endpoints.
 - The `linkUrl` property of a connection returned by the [Get connection](/platform-api#/operations/get-connection) endpoint.
@@ -36,7 +36,7 @@ From 2 April 2027, every Link URL will carry an expiry. You can choose how long 
 
 The setting is available in the Portal now. As soon as you turn it on, Link URLs you create expire after the period you choose, so you can switch it on and test it before the removal date.
 
-If you already use Link URLs with an OTP, they keep their current 1-day expiry until you change the setting.
+If you already use Link URLs with an OTP, check the **Link expiry** setting to see how long they last.
 
 ![The Link expiry setting on the Onboarding tab of the Link settings page in the Codat Portal, with a dropdown to choose how many days each Link URL stays valid](/img/updates/261211-portal-link-expiry-setting.png)
 
