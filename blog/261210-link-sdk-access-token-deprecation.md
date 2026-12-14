@@ -6,7 +6,7 @@ description: "The accessToken property of the Link SDK will become required. The
 authors: avanjani
 ---
 
-Codat is making the `accessToken` property mandatory in the Link SDK. The SDK will stop loading the connection flow when it is initialized without an access token on **2 April 2027**, or at the end of any longer notice period set out in your contract with Codat, whichever is later. Your Codat account manager will confirm the date that applies to you.
+Codat is making the `accessToken` property mandatory in the Link SDK. The SDK will stop loading the connection flow when it is initialized without an access token on **2 April 2027**, or at the end of any longer notice period set out in your contract with Codat, whichever is later.
 
 <!--truncate-->
 
