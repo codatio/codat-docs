@@ -10,11 +10,11 @@ Codat is making the `accessToken` property mandatory in the Link SDK. The SDK wi
 
 <!--truncate-->
 
-This notice covers the embedded Link SDK. If you share hosted Link URLs, see the separate notice on one-time passwords and expiry becoming required on hosted Link URLs.
+This notice covers the embedded Link SDK.
 
 ## What's changing
 
-Today, the `accessToken` property of the Link SDK is optional. Initializing the SDK without an access token is deprecated and will be removed. From the removal date, the property will be required, and the SDK will not load the connection flow without one.
+By default, the Link SDK already requires an access token to verify your customer. Some clients have asked their Codat account manager to switch this requirement off, so their SDK loads without one. Initializing the SDK without an access token is deprecated and that option will be removed. From the removal date, the `accessToken` property will be required for all clients, and the SDK will not load the connection flow without one.
 
 ## Action required
 
@@ -22,6 +22,7 @@ If you already pass an access token every time you initialize the Link SDK, **no
 
 If you initialize the Link SDK without an access token:
 
+- Register the domains your application requests tokens from using the [Set CORS settings](/platform-api#/operations/set-cors-settings) endpoint. Access tokens don't work until these origins are registered.
 - Request an access token for the company from the [Get company access token](/platform-api#/operations/get-company-access-token) endpoint on your server.
 - Set it as the `accessToken` property when you initialize the SDK. See [Authorize user](/auth-flow/authorize-embedded-link#authorize-user) for details.
 - Request a new token for each session instead of storing it. Access tokens expire after one day.
