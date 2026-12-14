@@ -17,7 +17,7 @@ Today, a Link URL can be issued in two ways:
 - **With a one-time password:** the URL carries an OTP that is exchanged for a session when the business opens it. The URL can only be used once and expires after a set period.
 - **Without a one-time password:** the URL doesn't carry a unique OTP, so it can be reused and never expires.
 
-Link URLs without an OTP are deprecated and will be removed. A URL without an OTP works for anyone who holds it for as long as the company exists, so it cannot be made secure. From the removal date, every Link URL Codat issues will carry an OTP and expire.
+Link URLs without an OTP are deprecated and will be removed. A URL without an OTP works for anyone who holds it for as long as the company exists. From the removal date, every Link URL Codat issues will carry an OTP and expire.
 
 This also applies to the generic invite links created by the Invite Company flow in the Portal, which can't carry an OTP. See the [Invite Company deprecation notice](/updates/261201-invite-company-deprecation) for details.
 
