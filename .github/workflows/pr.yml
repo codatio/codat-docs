@@ -135,8 +135,10 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-      # wait-for-pages-deployment polls the Pages builds API
-      pages: read
+    env:
+      # Written into the built site so the job can tell when this run's
+      # files are the ones being served
+      PREVIEW_BUILD_ID: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -175,10 +177,53 @@ jobs:
           # GitHub Pages serves the preview from a subpath (no trailing slash)
           BASE_URL: /codat-docs/pr-preview/pr-${{ github.event.number }}
 
+      - name: Add build marker to preview
+        if: github.event.action != 'closed'
+        run: echo "$PREVIEW_BUILD_ID" > build/preview-build.txt
+
       - name: Deploy preview
+        id: preview
         uses: rossjrw/pr-preview-action@v1
         with:
           source-dir: ./build
-          # Hold the sticky comment until the Pages deployment is live;
-          # otherwise the preview link 404s for the first minute or so
-          wait-for-pages-deployment: true
+          # The action's own wait tracks the Pages build for the commit it
+          # pushed. When another PR pushes to gh-pages a few seconds later,
+          # Pages cancels that build in favour of the newer one and reports
+          # it as errored, which failed this job even though the newer build
+          # publishes this preview too. The step below waits instead.
+          wait-for-pages-deployment: false
+          # The action comments as soon as it has pushed, so on deploy the
+          # comment is posted below once the preview is live. Teardown has no
+          # link to 404, so the action still posts the removal comment.
+          comment: ${{ github.event.action == 'closed' }}
+
+      # Polls the preview itself, so it doesn't matter which Pages build
+      # ends up publishing it
+      - name: Wait for preview to go live
+        if: steps.preview.outputs.deployment-action == 'deploy'
+        run: |
+          for attempt in $(seq 1 90); do
+            live=$(curl -fs "${PREVIEW_URL}preview-build.txt?attempt=${attempt}" || true)
+            if [ "$live" = "$PREVIEW_BUILD_ID" ]; then
+              echo "Preview is live at ${PREVIEW_URL}"
+              exit 0
+            fi
+            echo "Preview not live yet (attempt ${attempt}/90) - waiting..."
+            sleep 10
+          done
+          echo "::error::Timed out after 15 minutes waiting for ${PREVIEW_URL} to serve this build"
+          exit 1
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.preview-url }}
+
+      # Same header as the action's own comment, so this and the removal
+      # comment update a single sticky comment
+      - name: Post preview link
+        if: steps.preview.outputs.deployment-action == 'deploy'
+        uses: marocchino/sticky-pull-request-comment@67d0dec7b07ed060a405f9b2a64b8ab319fdd7db # v2.9.2
+        with:
+          header: pr-preview
+          message: |
+            :rocket: Preview is live at ${{ steps.preview.outputs.preview-url }}
+
+            Built from ${{ github.event.pull_request.head.sha }}.
