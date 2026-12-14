@@ -15,7 +15,7 @@ Codat is making one-time passwords (OTPs) mandatory on every Link URL. A Link UR
 Today, a Link URL can be issued in two ways:
 
 - **With a one-time password:** the URL carries an OTP that is exchanged for a session when the business opens it. The URL can only be used once and expires after a set period.
-- **Without a one-time password:** the URL doesn't carry a unique OTP.
+- **Without a one-time password:** the URL doesn't carry a unique OTP, so it can be reused and never expires.
 
 Link URLs without an OTP are deprecated and will be removed. A URL without an OTP works for anyone who holds it for as long as the company exists, so it cannot be made secure. From the removal date, every Link URL Codat issues will carry an OTP and expire.
 
@@ -28,11 +28,13 @@ Switch to using Link URLs with an OTP. Use the Link URL that Codat issues for ea
 - The `redirect` property returned by the [Create company](/platform-api#/operations/create-company) and [Get company](/platform-api#/operations/get-company) endpoints.
 - The `linkUrl` property of a connection returned by the [Get connection](/platform-api#/operations/get-connection) endpoint.
 
-Both carry an OTP in the `link.otp` query parameter and expire. Request the URL just before you share it, and don't store it for later use.
+Both carry an OTP as a query parameter and expire. Request the URL just before you share it, and don't store it for later use.
 
 ## Action required
 
-From 2 April 2027, every Link URL will carry an expiry. You can choose how long Link URLs stay valid in the **Link expiry** setting in the Portal, under **Settings > Auth flow > Link > Onboarding**. You can set it from 1 to 14 days, and the default is 7 days. The setting is available now, so we recommend turning it on and testing it before the removal date.
+From 2 April 2027, every Link URL will carry an expiry. You can choose how long Link URLs stay valid in the **Link expiry** setting in the Portal, under **Settings > Auth flow > Link > Onboarding**. You can set it from 1 to 14 days, and the default is 7 days.
+
+The setting is available in the Portal now, but the expiry you choose only takes effect from 2 April 2027. If you turn it on before then, Link URLs you create will last 1 day, whatever you select.
 
 If you already use Link URLs with an OTP, they keep their current 1-day expiry until you change the setting.
 
