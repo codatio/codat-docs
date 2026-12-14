@@ -14,7 +14,7 @@ This notice covers the embedded Link SDK.
 
 ## What's changing
 
-By default, the Link SDK already requires an access token to verify your customer. Some clients have asked their Codat account manager to switch this requirement off, so their SDK loads without one. Initializing the SDK without an access token is deprecated and that option will be removed. From the removal date, the `accessToken` property will be required for all clients, and the SDK will not load the connection flow without one.
+By default, the Link SDK already requires an access token to verify your customer. Initializing the SDK without an access token is deprecated and that option will be removed. From the removal date, the `accessToken` property will be required for all clients, and the SDK will not load the connection flow without one.
 
 ## Action required
 
