@@ -46,7 +46,7 @@ To prepare for the change:
 - Tell your customers how long their Link URL is valid each time you share one, so they connect before it expires.
 - If a Link URL expires before a business connects, share a new one from the Portal.
 - If you get Link URLs from the API, request a new one each time you share it instead of storing it.
-- If your code adds query parameters to Link URLs, for example `link.showSandboxIntegrations=false`, make sure it handles URLs that already contain a query string.
+- If your code adds query parameters to Link URLs, make sure it handles URLs that already contain a query string.
 
 If you have questions or need assistance, reach out to your dedicated Codat representative or contact our [support team](mailto:support@codat.io).
 
