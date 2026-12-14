@@ -6,7 +6,7 @@ description: "Codat will require a one-time password on every Link URL. Link URL
 authors: avanjani
 ---
 
-Codat is making one-time passwords (OTPs) mandatory on every Link URL. A Link URL that does not carry an OTP will stop working on **2 April 2027**, or at the end of any longer notice period set out in your contract with Codat, whichever is later. Your Codat account manager will confirm the date that applies to you.
+Codat is making one-time passwords (OTPs) mandatory on every Link URL. A Link URL that does not carry an OTP will stop working on **2 April 2027**, or at the end of any longer notice period set out in your contract with Codat, whichever is later.
 
 <!--truncate-->
 
