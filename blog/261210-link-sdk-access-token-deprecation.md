@@ -18,7 +18,7 @@ By default, the Link SDK already requires an access token to verify your custome
 
 ## Action required
 
-If you already pass an access token every time you initialize the Link SDK, **no action is required**.
+If you already pass an access token every time you initialize the Link SDK, no action is required.
 
 If you initialize the Link SDK without an access token:
 
