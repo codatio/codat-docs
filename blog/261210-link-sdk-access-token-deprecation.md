@@ -14,7 +14,7 @@ This notice covers the embedded Link SDK.
 
 ## What's changing
 
-Today, the Link SDK requires an access token unless your implementation has been set up to allow initialization without one. That exception is deprecated and will be removed. From the removal date, the `accessToken` property will be required for all clients, and the SDK will not load the connection flow without one.
+Today, the Link SDK requires an access token unless your implementation has been set up to allow initialization without one. That exception is deprecated and will be removed. From the removal date, the `accessToken` property will be required for all implementations, and the SDK will not load the connection flow without one.
 
 ## Action required
 
