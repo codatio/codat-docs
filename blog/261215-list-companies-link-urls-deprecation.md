@@ -6,7 +6,7 @@ description: "The List companies endpoint will stop returning Link URLs by defau
 authors: rachelcodat
 ---
 
-Codat is changing the default response of the [List companies](/platform-api#/operations/list-companies) endpoint. From **2 April 2027**, or at the end of any longer notice period set out in your contract with Codat, whichever is later, the endpoint will no longer return each company's `redirect` or each connection's `linkUrl` unless you ask for them with the new `includeLinkUrls` query parameter. Your Codat account manager will confirm the date that applies to you.
+Codat is changing the default response of the [List companies](/platform-api#/operations/list-companies) endpoint. From **2 April 2027**, the endpoint will no longer return each company's `redirect` or each connection's `linkUrl` unless you ask for them with the new `includeLinkUrls` query parameter.
 
 <!--truncate-->
 
