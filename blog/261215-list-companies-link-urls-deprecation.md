@@ -45,13 +45,13 @@ If you do read either URL from the List companies response:
 - Either switch those calls to Get company or Get connection, or add `includeLinkUrls=true` to the List companies request.
 - If you use a Codat SDK, or validate responses against the Codat OpenAPI specification, upgrade before the change date. The current [OpenAPI specification](https://github.com/codatio/oas) and the SDK versions below accept `includeLinkUrls` and treat `redirect` and `linkUrl` as optional on the List companies response. Earlier SDK versions can fail to read List companies responses that leave them out.
 
-| SDK               | Python | TypeScript | C#                |
-| :---------------- | :----- | :--------- | :---------------- |
-| Platform          | 7.0.0  | 9.0.0      | 7.1.0             |
-| Bank Feeds        | 14.0.0 | 11.0.0     | 9.1.0             |
-| Lending           | 13.0.0 | 10.0.0     | Release to follow |
-| Sync for Expenses | 10.0.0 | 10.0.0     | 8.1.0             |
-| Sync for Payables | 11.0.0 | 12.0.0     | 11.1.0            |
+| SDK               | Python | TypeScript | C#     |
+| :---------------- | :----- | :--------- | :----- |
+| Platform          | 7.0.0  | 9.0.0      | 7.1.0  |
+| Bank Feeds        | 14.0.0 | 11.0.0     | 9.1.0  |
+| Lending           | 13.0.0 | 10.0.0     | 12.0.0 |
+| Sync for Expenses | 10.0.0 | 10.0.0     | 8.1.0  |
+| Sync for Payables | 11.0.0 | 12.0.0     | 11.1.0 |
 
 If you have questions or need assistance, reach out to your dedicated Codat representative or contact our [support team](mailto:support@codat.io).
 
