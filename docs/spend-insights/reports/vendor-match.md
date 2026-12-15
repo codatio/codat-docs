@@ -101,9 +101,5 @@ This report includes the following additional columns required by the third part
       "Spend Analysis report reference",
       "/spend-insights/reports/spend-analysis",
     ],
-    [
-      "Ongoing Insights report reference",
-      "/spend-insights/reports/ongoing-insights",
-    ],
   ]}
 />

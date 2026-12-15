@@ -715,6 +715,10 @@ module.exports = {
       to: "/spend-insights/reports/spend-analysis",
       from: "/spend-insights/guides/analyze-spend",
     },
+    {
+      to: "/spend-insights/reports/spend-analysis",
+      from: "/spend-insights/reports/ongoing-insights",
+    },
 
     // assess
 
