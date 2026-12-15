@@ -11,6 +11,8 @@ Typically each company is one of your customers.
 
 When you create a company, you can specify a `name` and we will automatically generate a unique `id` for the company. You can also add a `description` to store any additional information about the company.
 
+Each company has a `redirect` URL that sends the business to [Hosted Link](/auth-flow/authorize-hosted-link) to connect their data sources. If the URL expires, the company's `redirectExpiryUtc` gives the UTC time it stops working. The field is absent when the URL doesn't expire. To learn more, see [Link URL expiry](/auth-flow/authorize-hosted-link#link-url-expiry).
+
 ## If you're just getting started...
 
 You can use the Codat portal to create and manage companies,

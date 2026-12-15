@@ -39,7 +39,8 @@ Verify that a connection returns a Linked `status` using one of our [Connections
 In the response, note the following fields:
 
 - `sourceId` identifies the source of information, like a bank or accounting software;
-- `integrationId` identifies the Codat integration that supports the data source.
+- `integrationId` identifies the Codat integration that supports the data source;
+- `linkUrl` sends the business to authorize the connection. If the URL expires, `linkUrlExpiryUtc` gives the UTC time it stops working. See [Link URL expiry](/auth-flow/authorize-hosted-link#link-url-expiry).
 
 ```json title="GET /companies/{companyId}/connections"
 {
