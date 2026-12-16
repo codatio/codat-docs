@@ -377,7 +377,7 @@ res, err := platformClient.Companies.List(ctx, operations.ListCompaniesRequest{
 
 :::caution Link URLs in List companies
 
-From 2 April 2027, [List companies](/platform-api#/operations/list-companies) returns the company's `redirect` and each data connection's `linkUrl` only when you set `includeLinkUrls=true`. If you read Link URLs from the list, add `includeLinkUrls=true` to your requests now so nothing changes for you on that date. [Get company](/platform-api#/operations/get-company) still returns them. The `redirectExpiryUtc` and `linkUrlExpiryUtc` expiry fields are returned alongside the URLs.
+From 2 April 2027, [List companies](/platform-api#/operations/list-companies) returns the company's `redirect` and each data connection's `linkUrl` only when you set `includeLinkUrls=true`. If you read Link URLs from the list, add `includeLinkUrls=true` to your requests now so nothing changes for you on that date. [Get company](/platform-api#/operations/get-company) still returns them. The `redirectExpiryUtc` and `linkUrlExpiryUtc` expiry fields are returned alongside the URLs. See the [deprecation notice](/updates/261215-list-companies-link-urls-deprecation) for details.
 :::
 
 ### View company owners
