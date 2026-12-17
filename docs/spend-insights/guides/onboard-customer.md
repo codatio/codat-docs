@@ -24,8 +24,6 @@ Navigate to the _Companies_ tab in the [Codat Portal](https://app.codat.io/compa
 
    You may see the **Add products** dropdown when creating a company from the _Companies_ tab. Select **Spend Insights** and continue with company creation.
 
-   You may also see the **Subscriptions** email selection dropdown. It's used by our Ongoing Insights report. See [Ongoing Insights](/spend-insights/reports/ongoing-insights) report reference and reach out to your account manager to enable it.
-
    :::
 
    ![An image of the Create a company window with the Company name filled with value Hairosmith and Company description listed as Rockstar-quality fringes and cuts. The Create company button highlighted](/img/spend-insights/si-create-company-window.png)

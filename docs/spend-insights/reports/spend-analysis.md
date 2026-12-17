@@ -384,10 +384,6 @@ Codat infers payment methods from the customer's accounting data using the follo
 <ReadNext
   links={[
     ["Spend Summary report reference", "/spend-insights/reports/spend-summary"],
-    [
-      "Ongoing Insights report reference",
-      "/spend-insights/reports/ongoing-insights",
-    ],
     ["Vendor match report reference", "/spend-insights/reports/vendor-match"],
   ]}
 />

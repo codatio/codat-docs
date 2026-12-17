@@ -68,10 +68,6 @@ This prioritized table includes your customer's top 3 suppliers ranked by annual
       "Spend Analysis report reference",
       "/spend-insights/reports/spend-analysis",
     ],
-    [
-      "Ongoing Insights report reference",
-      "/spend-insights/reports/ongoing-insights",
-    ],
     ["Vendor match report reference", "/spend-insights/reports/vendor-match"],
   ]}
 />
