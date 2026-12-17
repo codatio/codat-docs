@@ -86,7 +86,7 @@ Toggle whether a navigation bar is displayed at the top of the Link flow. The ba
 
 #### Landing page
 
-If enabled, an extra page will appear at the start of Link. The page's content is customizable, which is an excellent opportunity to explain the value of linking. You can customize the header and the body of the message.
+If enabled, an extra page will appear at the start of Link. The page's content is customizable, which is an excellent opportunity to explain the value of linking. You can customize the header and the body of the message. You can also add an optional data security panel with a title (plain text, up to 50 characters) and body text (Markdown, up to 500 characters). The panel is only shown when at least one of them is set.
 
 #### Company logo
 
