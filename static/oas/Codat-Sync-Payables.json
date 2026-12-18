@@ -334,6 +334,52 @@
                         }
                       }
                     }
+                  },
+                  "Without Link URLs": {
+                    "value": {
+                      "results": [
+                        {
+                          "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                          "name": "My Test Company",
+                          "description": "My Test Company make testing software",
+                          "platform": "",
+                          "lastSync": "2022-01-01T12:30:00.000Z",
+                          "dataConnections": [
+                            {
+                              "id": "51baa045-4836-4317-a42e-3542e991e581",
+                              "integrationId": "1c312d69-e638-46d4-ad31-72e6c3ba8390",
+                              "integrationKey": "vjms",
+                              "sourceId": "396c3158-5dd7-481b-a7c4-a795ca31792b",
+                              "platformName": "Pandle",
+                              "status": "Linked",
+                              "lastSync": "2022-01-01T12:30:00.000Z",
+                              "created": "2022-01-01T11:30:00Z",
+                              "sourceType": "Accounting"
+                            }
+                          ],
+                          "created": "2022-01-01T11:30:00Z",
+                          "createdByUserName": "Mike Smith",
+                          "products": [
+                            "spend-insights",
+                            "lending",
+                            "expenses-v1",
+                            "commerce"
+                          ],
+                          "referenceSubsidiaryCompanies": []
+                        }
+                      ],
+                      "pageNumber": 1,
+                      "pageSize": 100,
+                      "totalResults": 1,
+                      "_links": {
+                        "current": {
+                          "href": "/companies?page=1&pageSize=100"
+                        },
+                        "self": {
+                          "href": "/companies"
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -365,7 +411,7 @@
           }
         },
         "operationId": "list-companies",
-        "description": "﻿The *List companies* endpoint returns a list of [companies](https://docs.codat.io/sync-for-payables-api#/schemas/Company) associated to your instances.\n\nA [company](https://docs.codat.io/sync-for-payables-api#/schemas/Company) represents a business sharing access to their data.\nEach company can have multiple [connections](https://docs.codat.io/sync-for-payables-api#/schemas/Connection) to different data sources, such as one connection to Xero for accounting data, two connections to Plaid for two bank accounts, and a connection to Zettle for POS data.\n\n## Filter by tags\n\nThe *List companies* endpoint supports the filtering of companies using [tags](https://docs.codat.io/using-the-api/managing-companies#add-metadata-to-a-company). It supports the following operators with [Codat’s query language](https://docs.codat.io/using-the-api/querying):\n\n- equals (`=`)\n- not equals (`!=`)\n- contains (`~`)\n\nFor example, you can use the querying to filter companies tagged with a specific foreign key, region, or owning team: \n- Foreign key: `uid = {yourCustomerId}`\n- Region: `region != uk`\n- Owning team and region: `region = uk && owningTeam = invoice-finance`",
+        "description": "﻿The *List companies* endpoint returns a list of [companies](https://docs.codat.io/sync-for-payables-api#/schemas/Company) associated to your instances.\n\nA [company](https://docs.codat.io/sync-for-payables-api#/schemas/Company) represents a business sharing access to their data.\nEach company can have multiple [connections](https://docs.codat.io/sync-for-payables-api#/schemas/Connection) to different data sources, such as one connection to Xero for accounting data, two connections to Plaid for two bank accounts, and a connection to Zettle for POS data.\n\n## Filter by tags\n\nThe *List companies* endpoint supports the filtering of companies using [tags](https://docs.codat.io/using-the-api/managing-companies#add-metadata-to-a-company). It supports the following operators with [Codat’s query language](https://docs.codat.io/using-the-api/querying):\n\n- equals (`=`)\n- not equals (`!=`)\n- contains (`~`)\n\nFor example, you can use the querying to filter companies tagged with a specific foreign key, region, or owning team: \n- Foreign key: `uid = {yourCustomerId}`\n- Region: `region != uk`\n- Owning team and region: `region = uk && owningTeam = invoice-finance`\n\n## Link URLs\n\nEach company's `redirect` and each data connection's `linkUrl` are [Link URLs](https://docs.codat.io/auth-flow/authorize-hosted-link) your customers use to authorize access to their data.\n\n> **Change on 2 April 2027**\n>\n> From 2 April 2027, *List companies* only returns `redirect` and `linkUrl` when `includeLinkUrls` is `true`. If you use them, set `includeLinkUrls=true` now so nothing changes for you on that date. To get the Link URL for one company, use [Get company](https://docs.codat.io/sync-for-payables-api#/operations/get-company).",
         "parameters": [
           {
             "$ref": "#/components/parameters/page"
@@ -387,6 +433,15 @@
             },
             "example": "region=uk && team=invoice-finance",
             "description": "Filter companies by tags using the \"equals\" (=), \"not equals\" (!=), and \"contains\" (~) operators with [Codat’s query language](https://docs.codat.io/using-the-api/querying)."
+          },
+          {
+            "name": "includeLinkUrls",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "Set to `true` to return each company's `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) and each data connection's `linkUrl`. From 2 April 2027, these fields are left out unless this is `true`."
           }
         ]
       },
@@ -413,6 +468,7 @@
                       "description": "",
                       "platform": "",
                       "redirect": "https://link.codat.io/company/ab12c58d-a678-4ebf-a159-ae99e1807bd0",
+                      "redirectExpiryUtc": "2022-11-10T11:45:18Z",
                       "dataConnections": [],
                       "created": "2022-11-10T10:45:18.1950523Z",
                       "createdByUserName": "Dan Tzabar",
@@ -714,6 +770,7 @@
                       "description": "",
                       "platform": "",
                       "redirect": "https://link.codat.io/company/ab12c58d-a678-4ebf-a159-ae99e1807bd0",
+                      "redirectExpiryUtc": "2022-11-10T11:45:18Z",
                       "dataConnections": [],
                       "created": "2022-11-10T10:45:18Z",
                       "createdByUserName": "Dan Tzabar",
@@ -974,6 +1031,7 @@
                       "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                       "platformName": "Basiq",
                       "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                      "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                       "status": "Linked",
                       "lastSync": "2022-10-27T10:22:43.6464237Z",
                       "created": "2022-10-27T09:53:29Z",
@@ -1041,6 +1099,7 @@
                       "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                       "platformName": "Basiq",
                       "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                      "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                       "status": "Linked",
                       "lastSync": "2022-10-27T10:22:43.6464237Z",
                       "created": "2022-10-27T09:53:29Z",
@@ -3641,7 +3700,7 @@
               "results": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/Company"
+                  "$ref": "#/components/schemas/CompanyListItem"
                 }
               }
             }
@@ -3693,6 +3752,12 @@
                 "format": "uri",
                 "description": "The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.",
                 "example": "https://link.codat.io/company/27628208-459c-46a2-a705-5641ce25f739"
+              },
+              "redirectExpiryUtc": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.",
+                "example": "2022-11-10T11:45:18Z"
               },
               "lastSync": {
                 "$ref": "#/components/schemas/Connection/properties/created",
@@ -3794,6 +3859,7 @@
             "id": "0498e921-9b53-4396-a412-4f2f5983b0a2",
             "name": "string",
             "redirect": "https://link.codat.io/company/27628208-459c-46a2-a705-5641ce25f739",
+            "redirectExpiryUtc": "2022-10-27T10:53:29Z",
             "lastSync": "2022-01-01T12:00:00.000Z",
             "created": "2022-01-01T12:00:00.000Z",
             "createdByUserName": "string",
@@ -3812,6 +3878,7 @@
                 "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                 "platformName": "Basiq",
                 "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                 "status": "Linked",
                 "lastSync": "2022-10-27T10:22:43.6464237Z",
                 "created": "2022-10-27T09:53:29Z",
@@ -3841,6 +3908,120 @@
             "description": "Currency set in the accounting software of the linked company. Used by the currency rate."
           }
         }
+      },
+      "CompanyListItem": {
+        "title": "Company list item",
+        "description": "A company returned by [List companies](https://docs.codat.io/sync-for-payables-api#/operations/list-companies). Its `redirect` Link URL may be omitted.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/parameters/companyId/schema"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/name"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/description"
+          },
+          "redirect": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/redirect"
+          },
+          "redirectExpiryUtc": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/redirectExpiryUtc"
+          },
+          "lastSync": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/lastSync"
+          },
+          "created": {
+            "$ref": "#/components/schemas/Connection/properties/created"
+          },
+          "createdByUserName": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/createdByUserName"
+          },
+          "products": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/products"
+          },
+          "tags": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/tags"
+          },
+          "ownerUserIds": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/ownerUserIds"
+          },
+          "referenceParentCompany": {
+            "$ref": "#/components/schemas/Company/definitions/companyReference",
+            "nullable": true,
+            "description": "The parent entity or controlling organization of this company. Null if the company has no parent."
+          },
+          "referenceSubsidiaryCompanies": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/referenceSubsidiaryCompanies"
+          },
+          "dataConnections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyListItemConnection"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "CompanyListItemConnection": {
+        "title": "Company list item connection",
+        "description": "A data connection returned by [List companies](https://docs.codat.io/sync-for-payables-api#/operations/list-companies). Its `linkUrl` may be omitted.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/parameters/connectionId/schema"
+          },
+          "integrationId": {
+            "$ref": "#/components/schemas/Connection/properties/integrationId"
+          },
+          "integrationKey": {
+            "$ref": "#/components/schemas/Connection/properties/integrationKey"
+          },
+          "sourceId": {
+            "$ref": "#/components/schemas/Connection/properties/sourceId"
+          },
+          "sourceType": {
+            "$ref": "#/components/schemas/Connection/properties/sourceType"
+          },
+          "platformName": {
+            "$ref": "#/components/schemas/Connection/properties/platformName"
+          },
+          "linkUrl": {
+            "$ref": "#/components/schemas/Connection/properties/linkUrl"
+          },
+          "linkUrlExpiryUtc": {
+            "$ref": "#/components/schemas/Connection/properties/linkUrlExpiryUtc"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Connection/definitions/dataConnectionStatus"
+          },
+          "lastSync": {
+            "$ref": "#/components/schemas/Connection/properties/lastSync"
+          },
+          "created": {
+            "$ref": "#/components/schemas/Connection/properties/created"
+          },
+          "dataConnectionErrors": {
+            "$ref": "#/components/schemas/Connection/properties/dataConnectionErrors"
+          },
+          "connectionInfo": {
+            "$ref": "#/components/schemas/Connection/properties/connectionInfo"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "integrationId",
+          "sourceId",
+          "platformName",
+          "status",
+          "created",
+          "sourceType"
+        ]
       },
       "CompanyRequestBody": {
         "title": "Create company request",
@@ -3937,6 +4118,12 @@
             "format": "uri",
             "description": "The link URL your customers can use to authorize access to their business application.",
             "example": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/2e2eb431-c1fa-4dc9-93fa-d29781c12bcd/start"
+          },
+          "linkUrlExpiryUtc": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.",
+            "example": "2022-10-27T10:53:29Z"
           },
           "status": {
             "$ref": "#/components/schemas/Connection/definitions/dataConnectionStatus"
@@ -4049,6 +4236,7 @@
           "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
           "platformName": "Basiq",
           "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+          "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
           "status": "Linked",
           "lastSync": "2022-10-27T10:22:43.6464237Z",
           "created": "2022-10-27T09:53:29Z",

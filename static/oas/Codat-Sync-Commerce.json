@@ -244,6 +244,15 @@
           },
           {
             "$ref": "#/components/parameters/orderBy"
+          },
+          {
+            "name": "includeLinkUrls",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "Set to `true` to return each company's `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) and each data connection's `linkUrl`. From 2 April 2027, these fields are left out unless this is `true`."
           }
         ],
         "responses": {
@@ -480,6 +489,7 @@
                       "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                       "platformName": "Basiq",
                       "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                      "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                       "status": "Linked",
                       "lastSync": "2022-10-27T10:22:43.6464237Z",
                       "created": "2022-10-27T09:53:29Z",
@@ -1633,7 +1643,7 @@
               "results": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/Company"
+                  "$ref": "#/components/schemas/CompanyListItem"
                 }
               }
             }
@@ -1685,6 +1695,12 @@
                 "format": "uri",
                 "description": "The `redirect` [Link URL](https://docs.codat.io/auth-flow/authorize-hosted-link) enabling the customer to start their auth flow journey for the company.",
                 "example": "https://link.codat.io/company/27628208-459c-46a2-a705-5641ce25f739"
+              },
+              "redirectExpiryUtc": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The UTC date and time when the `redirect` Link URL stops working. Absent when the URL does not expire.",
+                "example": "2022-11-10T11:45:18Z"
               },
               "lastSync": {
                 "$ref": "#/components/schemas/Connection/properties/created",
@@ -1786,6 +1802,7 @@
             "id": "0498e921-9b53-4396-a412-4f2f5983b0a2",
             "name": "string",
             "redirect": "https://link.codat.io/company/27628208-459c-46a2-a705-5641ce25f739",
+            "redirectExpiryUtc": "2022-10-27T10:53:29Z",
             "lastSync": "2022-01-01T12:00:00.000Z",
             "created": "2022-01-01T12:00:00.000Z",
             "createdByUserName": "string",
@@ -1804,6 +1821,7 @@
                 "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
                 "platformName": "Basiq",
                 "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+                "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
                 "status": "Linked",
                 "lastSync": "2022-10-27T10:22:43.6464237Z",
                 "created": "2022-10-27T09:53:29Z",
@@ -1815,6 +1833,120 @@
               "lending"
             ]
           }
+        ]
+      },
+      "CompanyListItem": {
+        "title": "Company list item",
+        "description": "A company returned by [List companies](https://docs.codat.io/sync-for-sync-for-commerce-api#/operations/list-companies). Its `redirect` Link URL may be omitted.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/parameters/companyId/schema"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/name"
+          },
+          "description": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/description"
+          },
+          "redirect": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/redirect"
+          },
+          "redirectExpiryUtc": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/redirectExpiryUtc"
+          },
+          "lastSync": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/lastSync"
+          },
+          "created": {
+            "$ref": "#/components/schemas/Connection/properties/created"
+          },
+          "createdByUserName": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/createdByUserName"
+          },
+          "products": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/products"
+          },
+          "tags": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/tags"
+          },
+          "ownerUserIds": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/ownerUserIds"
+          },
+          "referenceParentCompany": {
+            "$ref": "#/components/schemas/Company/definitions/companyReference",
+            "nullable": true,
+            "description": "The parent entity or controlling organization of this company. Null if the company has no parent."
+          },
+          "referenceSubsidiaryCompanies": {
+            "$ref": "#/components/schemas/Company/definitions/companyDetails/properties/referenceSubsidiaryCompanies"
+          },
+          "dataConnections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyListItemConnection"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "CompanyListItemConnection": {
+        "title": "Company list item connection",
+        "description": "A data connection returned by [List companies](https://docs.codat.io/sync-for-sync-for-commerce-api#/operations/list-companies). Its `linkUrl` may be omitted.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/parameters/connectionId/schema"
+          },
+          "integrationId": {
+            "$ref": "#/components/schemas/Connection/properties/integrationId"
+          },
+          "integrationKey": {
+            "$ref": "#/components/schemas/Connection/properties/integrationKey"
+          },
+          "sourceId": {
+            "$ref": "#/components/schemas/Branding/properties/sourceId"
+          },
+          "sourceType": {
+            "$ref": "#/components/schemas/Integration/definitions/sourceType"
+          },
+          "platformName": {
+            "$ref": "#/components/schemas/Connection/properties/platformName"
+          },
+          "linkUrl": {
+            "$ref": "#/components/schemas/Connection/properties/linkUrl"
+          },
+          "linkUrlExpiryUtc": {
+            "$ref": "#/components/schemas/Connection/properties/linkUrlExpiryUtc"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Connection/definitions/dataConnectionStatus"
+          },
+          "lastSync": {
+            "$ref": "#/components/schemas/Connection/properties/lastSync"
+          },
+          "created": {
+            "$ref": "#/components/schemas/Connection/properties/created"
+          },
+          "dataConnectionErrors": {
+            "$ref": "#/components/schemas/Connection/properties/dataConnectionErrors"
+          },
+          "connectionInfo": {
+            "$ref": "#/components/schemas/Connection/properties/connectionInfo"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "integrationId",
+          "sourceId",
+          "platformName",
+          "status",
+          "created",
+          "sourceType"
         ]
       },
       "CompanySyncStatus": {
@@ -2464,6 +2596,12 @@
             "description": "The link URL your customers can use to authorize access to their business application.",
             "example": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/2e2eb431-c1fa-4dc9-93fa-d29781c12bcd/start"
           },
+          "linkUrlExpiryUtc": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The UTC date and time when the `linkUrl` stops working. Absent when the URL does not expire.",
+            "example": "2022-10-27T10:53:29Z"
+          },
           "status": {
             "$ref": "#/components/schemas/Connection/definitions/dataConnectionStatus"
           },
@@ -2575,6 +2713,7 @@
           "sourceId": "bdd831ce-eebd-4896-89a7-20e5ee8989ee",
           "platformName": "Basiq",
           "linkUrl": "https://link-api.codat.io/companies/86bd88cb-44ab-4dfb-b32f-87b19b14287f/connections/ee2eb431-c0fa-4dc9-93fa-d29781c12bcd/start",
+          "linkUrlExpiryUtc": "2022-10-27T10:53:29Z",
           "status": "Linked",
           "lastSync": "2022-10-27T10:22:43.6464237Z",
           "created": "2022-10-27T09:53:29Z",
